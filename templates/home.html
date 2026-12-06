@@ -1,0 +1,153 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Clone</title>
+    <!-- FontAwesome Vector Icons -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <!-- Clean Custom Layout CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<!-- =========================
+   NAVBAR (HEADER AREA)
+========================= -->
+<header class="navbar">
+    <!-- Nav Left: Menu Button & Youtube Logo -->
+    <div class="nav-left">
+        <i class="fa-solid fa-bars menu-icon"></i>
+        <a class="youtube-logo" href="#">
+            <span class="play-btn-badge"><i class="fa-solid fa-play"></i></span>
+            YouTube Clone<sup style="font-size: 10px; color: #606060; margin-left: 2px;">JP</sup>
+        </a>
+    </div>
+
+    <!-- Nav Center: Search Box & Microphone Icon Fixed -->
+    <div class="nav-center">
+        <div class="input-group">
+            <input type="text" class="form-control" placeholder="Search">
+            <button class="btn-search-submit" type="button">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </div>
+        <button class="mic-btn-circle" type="button" title="Search with your voice">
+            <i class="fa-solid fa-microphone"></i>
+        </button>
+    </div>
+
+    <!-- Nav Right: Upload, Notification & Profile Fixed -->
+    <div class="nav-right">
+        <a href="/upload/" class="btn-upload-dark">Upload</a>
+        <i class="fa-regular fa-bell bell-icon"></i>
+
+        <!-- Profile Box Area Component -->
+        <div class="profile-area-box">
+            <img src="https://pravatar.cc" class="profile-avatar-img" alt="Profile">
+            {% if user.is_authenticated %}
+                <span class="username-text">{{ user.username }}</span>
+            {% endif %}
+
+            <!-- Dropdown Menu Box -->
+            <ul class="profile-dropdown-menu">
+                <li class="dropdown-item" style="font-weight: bold; background-color: #f8f9fa;">
+                    {% if user.is_authenticated %}@{{ user.username }}{% else %}Guest User{% endif %}
+                </li>
+                <div class="profile-divider"></div>
+                <li><a class="dropdown-user-item" href="#"><i class="fa-regular fa-circle-user me-3"></i> Google Account</a></li>
+                <li><a class="dropdown-user-item" href="#"><i class="fa-solid fa-gear me-3"></i> YouTube Studio</a></li>
+                <li><a class="dropdown-user-item" href="#"><i class="fa-solid fa-clock-rotate-left me-3"></i> History</a></li>
+                <div class="profile-divider"></div>
+                <li><a class="dropdown-user-item" href="/login/" style="color: #dc3545; font-weight: bold;"><i class="fa-solid fa-arrow-right-from-bracket me-3"></i> Sign Out</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<!-- =========================
+   MAIN LAYOUT SYSTEM
+========================= -->
+<div class="main-wrapper">
+
+    <!-- SIDEBAR CONTAINER -->
+    <aside class="sidebar">
+        <ul class="nav-sidebar-list">
+            <li><a class="sidebar-item-link active" href="#"><i class="fa-solid fa-house me-3"></i> Home</a></li>
+            <li><a class="sidebar-item-link" href="#"><i class="fa-solid fa-bolt me-3"></i> Shorts</a></li>
+            <li><a class="sidebar-item-link" href="#"><i class="fa-solid fa-folder me-3"></i> Subscriptions</a></li>
+            <li><a class="sidebar-item-link" href="#"><i class="fa-solid fa-clock-rotate-left me-3"></i> History</a></li>
+            <li><a class="sidebar-item-link" href="#"><i class="fa-regular fa-square-play me-3"></i> Your Videos</a></li>
+            <li><a class="sidebar-item-link" href="#"><i class="fa-regular fa-thumbs-up me-3"></i> Liked Videos</a></li>
+        </ul>
+    </aside>
+
+    <!-- CONTENT BODY AREA -->
+    <main class="main-content">
+
+        <!-- TOP CATEGORY CHIPS BAR -->
+        <div class="category-bar">
+            <button class="btn-chip btn-chip-dark">All</button>
+            <button class="btn-chip btn-chip-secondary">Music</button>
+            <button class="btn-chip btn-chip-secondary">Mixes</button>
+            <button class="btn-chip btn-chip-secondary">Podcasts</button>
+            <button class="btn-chip btn-chip-secondary">Natok</button>
+            <button class="btn-chip btn-chip-secondary">Lo-fi</button>
+            <button class="btn-chip btn-chip-secondary">Live</button>
+        </div>
+
+        <div class="content-sections">
+
+            <!-- VIDEO SECTION -->
+            <section class="mb-5">
+                <h4 class="fw-bold mb-4">Videos</h4>
+                <div class="video-grid">
+                    {% for video in videos %}
+                    <div class="card">
+                        {% if video.thumbnail %}
+                            <img src="{{ video.thumbnail.url }}" class="card-img-top" alt="Thumbnail">
+                        {% endif %}
+                        <div class="card-body">
+                            <div class="channel-avatar">K</div>
+                            <div class="flex-grow-1">
+                                <h6 class="line-clamp-2">{{ video.title }}</h6>
+                                <p class="text-muted" style="margin: 0;">Kuruluş Orhan <i class="fa-solid fa-circle-check" style="font-size: 11px; margin-left: 2px;"></i></p>
+                                <p class="text-muted" style="margin: 0;">{{ video.views }} views</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <!-- SHORTS SECTION -->
+            <section class="mb-4">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+                    <span style="color: #cc0000; font-size: 20px;"><i class="fa-solid fa-bolt"></i></span>
+                    <h4 class="fw-bold" style="margin: 0;">Shorts</h4>
+                </div>
+                <div class="shorts-wrapper">
+                    {% for short in shorts %}
+                    <div class="short-card-item">
+                        {% if short.thumbnail %}
+                            <img src="{{ short.thumbnail.url }}" alt="Short">
+                        {% endif %}
+                        <div class="pt-2" style="display: flex; justify-content: space-between; padding-top: 8px;">
+                            <div style="max-width: 85%;">
+                                <div class="line-clamp-2" style="font-size: 14px; font-weight: bold; margin: 0;">{{ short.title }}</div>
+                                <div class="text-muted" style="font-size: 12px; margin-top: 2px;">{{ short.views }} views</div>
+                            </div>
+                            <i class="fa-solid fa-ellipsis-vertical text-muted cursor-pointer" style="padding-top: 4px;"></i>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

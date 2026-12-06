@@ -1,0 +1,104 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <!-- fast alternate bootstrap link -->
+    <link href="https://cloudflare.com" rel="stylesheet">
+    <style>
+        /* strict backup layout in case CDN takes time to load */
+        html, body {
+            height: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background-color: #f2f2f2 !important;
+            font-family: Arial, sans-serif !important;
+        }
+        body {
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+        }
+        .login-card {
+            width: 350px !important;
+            background: white !important;
+            padding: 35px !important;
+            border-radius: 12px !important;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+            text-align: center !important;
+        }
+        .user-avatar {
+            font-size: 55px !important;
+            margin-bottom: 20px !important;
+            color: #6c757d !important;
+        }
+        .custom-input {
+            width: 100% !important;
+            padding: 12px !important;
+            margin-bottom: 15px !important;
+            border: 1px solid #ddd !important;
+            border-radius: 6px !important;
+            font-size: 14px !important;
+            outline: none !important;
+        }
+        .custom-input:focus {
+            border-color: #4db8ff !important;
+        }
+        .custom-btn {
+            width: 100% !important;
+            padding: 12px !important;
+            border: none !important;
+            border-radius: 6px !important;
+            background: #42b7f5 !important;
+            color: white !important;
+            font-weight: bold !important;
+            cursor: pointer !important;
+        }
+        .custom-btn:hover {
+            background: #2da7e8 !important;
+        }
+        .forgot-text {
+            margin-top: 20px !important;
+            color: #888 !important;
+            font-size: 14px !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <div class="user-avatar">
+        👤
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input
+            type="text"
+            name="username"
+            class="custom-input"
+            placeholder="Enter Username"
+            required
+        >
+        <input
+            type="password"
+            name="password"
+            class="custom-input"
+            placeholder="Enter Password"
+            required
+        >
+        <button type="submit" class="custom-btn">
+            LOG IN
+        </button>
+    </form>
+
+    <div class="forgot-text">
+        Forgot Password?
+    </div>
+</div>
+
+<script src="https://cloudflare.com"></script>
+</body>
+</html>
